@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <title>Hero Block Generator</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Shared hero styles: used by preview and exported HTML -->
+    <style type="text/tailwindcss" id="hero-styles">
+
+        /* Main hero container */
+        .hero {
+            @apply flex items-center px-6 py-16 md:px-12 md:py-24;
+        }
+
+        /* Hero content container */
+        .hero-content {
+            @apply w-full max-w-5xl min-w-0;
+        }
+
+        /* Light appearance */
+        .hero-light {
+            @apply bg-slate-50;
+        }
+
+        /* Dark appearance */
+        .hero-dark {
+            @apply bg-slate-900;
+        }
+
+        /* Centre alignment */
+        .hero-centre {
+            @apply text-center;
+        }
+
+        .hero-centre .hero-content {
+            @apply mx-auto;
+        }
+
+        /* Minimum height */
+        .hero-min-height {
+            @apply min-h-[480px] md:min-h-[85vh];
+        }
+
+        /* Main heading */
+        .hero h1 {
+            @apply mb-6 max-w-4xl text-4xl font-bold font-sans leading-tight tracking-tight text-slate-900 sm:text-5xl md:text-6xl break-words;
+            overflow-wrap: anywhere;
+        }
+
+        /* Subheading */
+        .hero h2 {
+            @apply max-w-3xl text-lg font-normal font-sans leading-relaxed text-slate-700 sm:text-xl md:text-2xl break-words;
+            overflow-wrap: anywhere;
+        }
+
+        /* H1 serif font */
+        .hero-h1-serif {
+            @apply font-serif;
+        }
+
+        /* H2 serif font */
+        .hero-h2-serif {
+            @apply font-serif;
+        }
+
+        /* Dark heading colours */
+        .hero-dark h1 {
+            @apply text-slate-50;
+        }
+
+        .hero-dark h2 {
+            @apply text-slate-300;
+        }
+
+        /* Respect the hidden property */
+        .hero h2[hidden] {
+            display: none;
+        }
+
+    </style>
+
+    <!-- Dedicated letter spacing styles -->
+    <style id="letter-spacing-styles">
+
+        .hero h1 {
+            letter-spacing: -0.05em;
+        }
+
+        .hero h2 {
+            letter-spacing: -0.025em;
+        }
+
+    </style>
+
+    <!-- Custom color variables stylesheet -->
+    <style id="custom-color-styles">
+        /* Dynamic color overrides will be injected here */
+    </style>
+
+    <!-- Editor interface styles (not exported) -->
+    <style type="text/tailwindcss" id="editor-styles">
+
+        /* General application layout */
+        body {
+            @apply min-h-screen bg-white font-sans text-slate-800;
+        }
+
+        .app-shell {
+            @apply mx-auto max-w-7xl px-5 pt-8 pb-32 md:px-8;
+        }
+
+        /* Application heading */
+        .app-title {
+            @apply mb-2 text-2xl font-bold tracking-tight text-slate-900;
+        }
+
+        .app-description {
+            @apply mb-7 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* Main control panel */
+        .control-panel {
+            @apply mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .control-option {
+            @apply flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors;
+        }
+
+        .control-option:hover {
+            @apply bg-slate-50;
+        }
+
+        .control-option:has(input:checked) {
+            @apply border-slate-400 bg-slate-100 text-slate-900;
+        }
+
+        .control-option input {
+            @apply size-4 cursor-pointer accent-blue-600;
+        }
+
+        .control-option input:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        /* Text effects section */
+        .effects-panel {
+            @apply mb-6 grid grid-cols-1 gap-4 md:grid-cols-2;
+        }
+
+        .effect-group {
+            @apply rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .effect-title {
+            @apply mb-4 text-sm font-bold text-slate-900;
+        }
+
+        .effect-checkbox {
+            @apply mb-5 flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700;
+        }
+
+        .effect-checkbox input {
+            @apply size-4 cursor-pointer accent-blue-600;
+        }
+
+        .effect-checkbox input:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        /* Slider layout */
+        .slider-header {
+            @apply mb-2 flex items-center justify-between gap-2;
+        }
+
+        .slider-label {
+            @apply text-sm font-medium text-slate-700;
+        }
+
+        .slider-value {
+            @apply rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-semibold text-slate-800;
+        }
+
+        .letter-slider {
+            @apply w-full cursor-pointer accent-blue-600;
+        }
+
+        .letter-slider:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        .effect-controls:disabled {
+            @apply cursor-not-allowed opacity-40;
+        }
+
+        .effect-controls:disabled label {
+            @apply cursor-not-allowed;
+        }
+
+        /* Color palette section */
+        .color-panel {
+            @apply mb-6 rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .color-targets {
+            @apply mb-4 flex flex-wrap items-center gap-2;
+        }
+
+        .color-target-btn {
+            @apply flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors cursor-pointer;
+        }
+
+        .color-target-btn:hover {
+            @apply bg-slate-50;
+        }
+
+        .color-target-btn[aria-pressed="true"] {
+            @apply border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600;
+        }
+
+        .color-target-btn:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        .color-palette-scroll {
+            @apply overflow-x-auto pb-2;
+        }
+
+        .color-palette-grid {
+            @apply min-w-[700px] flex flex-col gap-2;
+        }
+
+        .color-row {
+            @apply flex items-center gap-1.5;
+        }
+
+        .color-family-label {
+            @apply w-24 shrink-0 text-xs font-semibold capitalize text-slate-600;
+        }
+
+        .color-shades {
+            @apply flex flex-1 gap-1.5;
+        }
+
+        .color-swatch {
+            @apply h-8 flex-1 rounded border border-black/10 transition-transform cursor-pointer focus:outline-2 focus:outline-offset-2 focus:outline-blue-600;
+        }
+
+        .color-swatch:hover {
+            @apply scale-105 shadow-sm;
+        }
+
+        .color-swatch[aria-selected="true"] {
+            @apply ring-2 ring-blue-600 ring-offset-2 scale-105 z-10;
+        }
+
+        /* Preview section */
+        .preview-instruction {
+            @apply mb-3 text-sm text-slate-500;
+        }
+
+        .preview-label {
+            @apply mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400;
+        }
+
+        /* Editable heading focus */
+        .hero [contenteditable="true"]:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 6px;
+            border-radius: 3px;
+        }
+
+        /* Copy button */
+        .copy-button {
+            @apply fixed right-5 bottom-5 z-50 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600;
+        }
+
+        /* Manual copy fallback */
+        .manual-copy-panel {
+            @apply mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4;
+        }
+
+        .manual-copy-title {
+            @apply mb-2 text-sm font-semibold text-slate-800;
+        }
+
+        .manual-copy-textarea {
+            @apply w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-800 focus:outline-2 focus:outline-blue-600;
+        }
+
+        .status-message {
+            @apply mt-3 text-sm text-slate-600;
+        }
+
+        .manual-copy-panel[hidden] {
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="app-shell">
+
+        <!-- Application introduction -->
+        <section aria-labelledby="app-title">
+
+            <h1 id="app-title" class="app-title">
+                Hero Block Generator
+            </h1>
+
+            <p class="app-description">
+                Create and customise a simple hero section.
+                Edit the headings directly in the preview and copy your HTML.
+            </p>
+
+        </section>
+
+
+        <!-- Main hero settings -->
+        <section aria-label="Hero settings">
+
+            <div class="control-panel">
+
+                <label class="control-option" for="dark-appearance">
+                    <input
+                        type="checkbox"
+                        id="dark-appearance"
+                    >
+                    Dark appearance preset
+                </label>
+
+                <label class="control-option" for="centre-text">
+                    <input
+                        type="checkbox"
+                        id="centre-text"
+                    >
+                    Centre text
+                </label>
+
+                <label class="control-option" for="minimum-height">
+                    <input
+                        type="checkbox"
+                        id="minimum-height"
+                        checked
+                    >
+                    Minimum height
+                </label>
+
+                <label class="control-option" for="show-subheading">
+                    <input
+                        type="checkbox"
+                        id="show-subheading"
+                        checked
+                    >
+                    Show subheading
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- Colour Palette Section -->
+        <section aria-label="Hero colour palette">
+            <div class="color-panel">
+                <h2 class="effect-title">Hero Colours</h2>
+
+                <div class="color-targets" role="group" aria-label="Colour target selection">
+                    <button type="button" id="target-bg" class="color-target-btn" aria-pressed="true">
+                        Background: <span id="target-bg-val">slate-50</span>
+                    </button>
+                    <button type="button" id="target-h1" class="color-target-btn" aria-pressed="false">
+                        H1: <span id="target-h1-val">slate-900</span>
+                    </button>
+                    <button type="button" id="target-h2" class="color-target-btn" aria-pressed="false">
+                        H2: <span id="target-h2-val">slate-700</span>
+                    </button>
+                </div>
+
+                <div class="color-palette-scroll">
+                    <div id="color-palette-grid" class="color-palette-grid" role="grid" aria-label="Tailwind colour palette">
+                        <!-- Dynamically populated color swatches -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- H1 and H2 text effects -->
+        <section aria-label="Heading text effects">
+
+            <div class="effects-panel">
+
+                <!-- H1 effects -->
+                <div class="effect-group">
+
+                    <h2 class="effect-title">
+                        H1 text effects
+                    </h2>
+
+                    <div class="effect-controls">
+
+                        <label
+                            class="effect-checkbox"
+                            for="h1-serif"
+                        >
+                            <input
+                                type="checkbox"
+                                id="h1-serif"
+                            >
+                            Serif font
+                        </label>
+
+                        <div class="slider-header">
+
+                            <label
+                                class="slider-label"
+                                for="h1-letter-spacing"
+                            >
+                                Letter spacing
+                            </label>
+
+                            <output
+                                id="h1-spacing-value"
+                                class="slider-value"
+                                for="h1-letter-spacing"
+                            >-0.050em</output>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="h1-letter-spacing"
+                            class="letter-slider"
+                            min="-0.05"
+                            max="0.10"
+                            step="0.005"
+                            value="-0.05"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- H2 effects -->
+                <div class="effect-group">
+
+                    <h2 class="effect-title">
+                        H2 text effects
+                    </h2>
+
+                    <div
+                        id="h2-effect-controls"
+                        class="effect-controls"
+                    >
+
+                        <label
+                            class="effect-checkbox"
+                            for="h2-serif"
+                        >
+                            <input
+                                type="checkbox"
+                                id="h2-serif"
+                            >
+                            Serif font
+                        </label>
+
+                        <div class="slider-header">
+
+                            <label
+                                class="slider-label"
+                                for="h2-letter-spacing"
+                            >
+                                Letter spacing
+                            </label>
+
+                            <output
+                                id="h2-spacing-value"
+                                class="slider-value"
+                                for="h2-letter-spacing"
+                            >-0.025em</output>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="h2-letter-spacing"
+                            class="letter-slider"
+                            min="-0.05"
+                            max="0.10"
+                            step="0.005"
+                            value="-0.025"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Hero preview -->
+        <section aria-label="Hero preview">
+
+            <p class="preview-label">
+                Live preview
+            </p>
+
+            <p class="preview-instruction">
+                Click a heading to edit the text.
+            </p>
+
+            <header
+                id="hero"
+                class="hero hero-light hero-min-height"
+            >
+
+                <div class="hero-content">
+
+                    <h1
+                        id="hero-heading"
+                        contenteditable="true"
+                        aria-label="Main hero heading. Click to edit."
+                        spellcheck="false"
+                    >Lorem ipsum dolor sit amet</h1>
+
+                    <h2
+                        id="hero-subheading"
+                        contenteditable="true"
+                        aria-label="Hero subheading. Click to edit."
+                        spellcheck="false"
+                    >Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+
+                </div>
+
+            </header>
+
+        </section>
+
+
+        <!-- Manual copy fallback -->
+        <section
+            id="manual-copy-panel"
+            class="manual-copy-panel"
+            aria-labelledby="manual-copy-title"
+            hidden
+        >
+
+            <h2 id="manual-copy-title" class="manual-copy-title">
+                Copy your HTML manually
+            </h2>
+
+            <p class="app-description">
+                Automatic copying is unavailable. Select and copy the HTML below.
+            </p>
+
+            <textarea
+                id="manual-copy-textarea"
+                class="manual-copy-textarea"
+                rows="12"
+                readonly
+                aria-label="Generated HTML for manual copying"
+            ></textarea>
+
+        </section>
+
+
+        <!-- Accessible status message -->
+        <p
+            id="copy-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </main>
+
+
+    <!-- Fixed copy button -->
+    <button
+        type="button"
+        id="copy-html-button"
+        class="copy-button"
+    >
+        Copy HTML
+    </button>
+
+
+    <script>
+
+        // -----------------------------------------
+        // 1. Get the HTML elements
+        // -----------------------------------------
+
+        const hero = document.getElementById("hero");
+
+        const heading = document.getElementById("hero-heading");
+        const subheading = document.getElementById("hero-subheading");
+
+        const darkCheckbox = document.getElementById("dark-appearance");
+        const centreCheckbox = document.getElementById("centre-text");
+        const heightCheckbox = document.getElementById("minimum-height");
+        const subheadingCheckbox = document.getElementById("show-subheading");
+
+        const h1SerifCheckbox = document.getElementById("h1-serif");
+        const h2SerifCheckbox = document.getElementById("h2-serif");
+
+        const h1SpacingSlider = document.getElementById("h1-letter-spacing");
+        const h2SpacingSlider = document.getElementById("h2-letter-spacing");
+
+        const h1SpacingValue = document.getElementById("h1-spacing-value");
+        const h2SpacingValue = document.getElementById("h2-spacing-value");
+
+        const h2EffectControls = document.getElementById("h2-effect-controls");
+
+        const copyButton = document.getElementById("copy-html-button");
+
+        const copyStatus = document.getElementById("copy-status");
+
+        const manualCopyPanel = document.getElementById("manual-copy-panel");
+        const manualCopyTextarea = document.getElementById("manual-copy-textarea");
+
+        const heroStylesElement = document.getElementById("hero-styles");
+        const letterSpacingStylesElement = document.getElementById("letter-spacing-styles");
+        const customColorStylesElement = document.getElementById("custom-color-styles");
+
+        const targetBgBtn = document.getElementById("target-bg");
+        const targetH1Btn = document.getElementById("target-h1");
+        const targetH2Btn = document.getElementById("target-h2");
+        const targetBgVal = document.getElementById("target-bg-val");
+        const targetH1Val = document.getElementById("target-h1-val");
+        const targetH2Val = document.getElementById("target-h2-val");
+        const colorPaletteGrid = document.getElementById("color-palette-grid");
+
+
+        // -----------------------------------------
+        // 2. Store all settings
+        // -----------------------------------------
+
+        const settings = {
+
+            // Original settings
+            darkAppearance: darkCheckbox.checked,
+            centreText: centreCheckbox.checked,
+            minimumHeight: heightCheckbox.checked,
+            showSubheading: subheadingCheckbox.checked,
+
+            // H1 text effects
+            h1Serif: h1SerifCheckbox.checked,
+            h1LetterSpacing: Number(h1SpacingSlider.value),
+
+            // H2 text effects
+            h2Serif: h2SerifCheckbox.checked,
+            h2LetterSpacing: Number(h2SpacingSlider.value),
+
+            // Colour palette settings
+            activeColorTarget: "bg", // 'bg', 'h1', or 'h2'
+            bgColor: "slate-50",
+            h1Color: "slate-900",
+            h2Color: "slate-700",
+            savedH2Color: "slate-700" // To preserve when hiding/restoring H2
+
+        };
+
+
+        // -----------------------------------------
+        // Tailwind Palette Data
+        // -----------------------------------------
+
+        const tailwindFamilies = [
+            "slate", "gray", "zinc", "neutral", "stone",
+            "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal", "cyan", "sky",
+            "blue", "indigo", "violet", "purple", "fuchsia",
+            "pink", "rose"
+        ];
+
+        const tailwindShades = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+
+        // -----------------------------------------
+        // 3. Escape text for safe HTML output
+        // -----------------------------------------
+
+        function escapeHTML(text) {
+
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        // -----------------------------------------
+        // 4. Read current settings
+        // -----------------------------------------
+
+        function readSettings() {
+
+            // Original checkbox settings
+            settings.darkAppearance = darkCheckbox.checked;
+
+            settings.centreText = centreCheckbox.checked;
+
+            settings.minimumHeight = heightCheckbox.checked;
+
+            settings.showSubheading = subheadingCheckbox.checked;
+
+            // Font settings
+            settings.h1Serif = h1SerifCheckbox.checked;
+
+            settings.h2Serif = h2SerifCheckbox.checked;
+
+            // Numeric slider values
+            settings.h1LetterSpacing = Number(h1SpacingSlider.value);
+
+            settings.h2LetterSpacing = Number(h2SpacingSlider.value);
+
+        }
+
+
+        // -----------------------------------------
+        // 5. Update the letter spacing display
+        // -----------------------------------------
+
+        function updateSpacingDisplay() {
+
+            // Display the current H1 value.
+            h1SpacingValue.textContent =
+                settings.h1LetterSpacing.toFixed(3) + "em";
+
+            // Display the current H2 value.
+            h2SpacingValue.textContent =
+                settings.h2LetterSpacing.toFixed(3) + "em";
+
+        }
+
+
+        // -----------------------------------------
+        // 6. Update the dedicated letter spacing CSS
+        // -----------------------------------------
+
+        function updateLetterSpacing() {
+
+            // Generate CSS rules using the current slider values.
+            const letterSpacingCSS = `
+
+                .hero h1 {
+                    letter-spacing: ${settings.h1LetterSpacing}em;
+                }
+
+                .hero h2 {
+                    letter-spacing: ${settings.h2LetterSpacing}em;
+                }
+
+            `;
+
+            // Update the stylesheet without inline styles.
+            letterSpacingStylesElement.textContent = letterSpacingCSS;
+
+            // Update the displayed slider values.
+            updateSpacingDisplay();
+
+        }
+
+
+        // -----------------------------------------
+        // Build Color Palette UI & Logic
+        // -----------------------------------------
+
+        function buildColorPalette() {
+            colorPaletteGrid.innerHTML = "";
+
+            // Helper to create a row
+            function createColorRow(label, shadesArray) {
+                const row = document.createElement("div");
+                row.className = "color-row";
+
+                const famLabel = document.createElement("div");
+                famLabel.className = "color-family-label";
+                famLabel.textContent = label;
+                row.appendChild(famLabel);
+
+                const shadesContainer = document.createElement("div");
+                shadesContainer.className = "color-shades";
+
+                shadesArray.forEach(shade => {
+                    const colorName = label === "black/white" ? shade : `${label}-${shade}`;
+                    const swatch = document.createElement("button");
+                    swatch.type = "button";
+                    swatch.className = "color-swatch bg-" + colorName;
+                    swatch.setAttribute("aria-label", colorName);
+                    swatch.setAttribute("data-color", colorName);
+                    swatch.setAttribute("role", "gridcell");
+
+                    if (
+                        (settings.activeColorTarget === "bg" && settings.bgColor === colorName) ||
+                        (settings.activeColorTarget === "h1" && settings.h1Color === colorName) ||
+                        (settings.activeColorTarget === "h2" && settings.h2Color === colorName)
+                    ) {
+                        swatch.setAttribute("aria-selected", "true");
+                    } else {
+                        swatch.setAttribute("aria-selected", "false");
+                    }
+
+                    swatch.addEventListener("click", () => {
+                        applyColorToActiveTarget(colorName);
+                    });
+
+                    shadesContainer.appendChild(swatch);
+                });
+
+                row.appendChild(shadesContainer);
+                colorPaletteGrid.appendChild(row);
+            }
+
+            tailwindFamilies.forEach(family => {
+                createColorRow(family, tailwindShades);
+            });
+
+            // Black and White row
+            createColorRow("black/white", ["black", "white"]);
+        }
+
+        function updatePaletteSelectionState() {
+            targetBgBtn.setAttribute("aria-pressed", settings.activeColorTarget === "bg" ? "true" : "false");
+            targetH1Btn.setAttribute("aria-pressed", settings.activeColorTarget === "h1" ? "true" : "false");
+            targetH2Btn.setAttribute("aria-pressed", settings.activeColorTarget === "h2" ? "true" : "false");
+
+            targetBgVal.textContent = settings.bgColor;
+            targetH1Val.textContent = settings.h1Color;
+            targetH2Val.textContent = settings.h2Color;
+
+            // Disable H2 target button if H2 is hidden
+            if (!settings.showSubheading) {
+                targetH2Btn.disabled = true;
+                targetH2Btn.classList.add("opacity-40", "cursor-not-allowed");
+            } else {
+                targetH2Btn.disabled = false;
+                targetH2Btn.classList.remove("opacity-40", "cursor-not-allowed");
+            }
+
+            const swatches = colorPaletteGrid.querySelectorAll(".color-swatch");
+            swatches.forEach(swatch => {
+                const colorName = swatch.getAttribute("data-color");
+                let activeCol = settings.bgColor;
+                if (settings.activeColorTarget === "h1") activeCol = settings.h1Color;
+                if (settings.activeColorTarget === "h2") activeCol = settings.h2Color;
+
+                if (colorName === activeCol) {
+                    swatch.setAttribute("aria-selected", "true");
+                } else {
+                    swatch.setAttribute("aria-selected", "false");
+                }
+            });
+        }
+
+        function applyColorToActiveTarget(colorName) {
+            if (settings.activeColorTarget === "bg") {
+                settings.bgColor = colorName;
+            } else if (settings.activeColorTarget === "h1") {
+                settings.h1Color = colorName;
+            } else if (settings.activeColorTarget === "h2") {
+                settings.h2Color = colorName;
+                settings.savedH2Color = colorName;
+            }
+            updateCustomColorsCSS();
+            updatePaletteSelectionState();
+            updateManualCopy();
+        }
+
+        function updateCustomColorsCSS() {
+            const css = `
+                .hero {
+                    background-color: var(--color-${settings.bgColor}, var(--color-slate-50));
+                }
+                .hero h1 {
+                    color: var(--color-${settings.h1Color}, var(--color-slate-900));
+                }
+                .hero h2 {
+                    color: var(--color-${settings.h2Color}, var(--color-slate-700));
+                }
+            `;
+            customColorStylesElement.textContent = css;
+        }
+
+
+        // -----------------------------------------
+        // 7. Update the hero preview
+        // -----------------------------------------
+
+        function updateHero() {
+
+            // Read the actual checkbox and slider properties.
+            readSettings();
+
+            // Disable H2 target if hidden and handle selected target fallback
+            if (!settings.showSubheading && settings.activeColorTarget === "h2") {
+                settings.activeColorTarget = "bg";
+                settings.savedH2Color = settings.h2Color;
+            }
+
+            // Update appearance.
+            hero.classList.toggle(
+                "hero-dark",
+                settings.darkAppearance
+            );
+
+            hero.classList.toggle(
+                "hero-light",
+                !settings.darkAppearance
+            );
+
+            // Update text alignment.
+            hero.classList.toggle(
+                "hero-centre",
+                settings.centreText
+            );
+
+            // Update minimum height.
+            hero.classList.toggle(
+                "hero-min-height",
+                settings.minimumHeight
+            );
+
+            // Update H1 font.
+            heading.classList.toggle(
+                "hero-h1-serif",
+                settings.h1Serif
+            );
+
+            // Update H2 font.
+            subheading.classList.toggle(
+                "hero-h2-serif",
+                settings.h2Serif
+            );
+
+            // Hide or display the H2.
+            // Its original text and settings remain preserved.
+            subheading.hidden = !settings.showSubheading;
+
+            // Disable H2 effect controls when the H2 is hidden.
+            h2EffectControls.disabled = !settings.showSubheading;
+
+            if (!settings.showSubheading) {
+                settings.h2Color = "transparent"; // effectively hidden via hidden attribute, but keep savedH2Color intact
+            } else {
+                settings.h2Color = settings.savedH2Color;
+            }
+
+            updateCustomColorsCSS();
+            updatePaletteSelectionState();
+
+            // Update letter spacing.
+            updateLetterSpacing();
+
+            // Keep the generated HTML up to date.
+            updateManualCopy();
+
+        }
+
+
+        // -----------------------------------------
+        // 8. Generate the standalone HTML document
+        // -----------------------------------------
+
+        function generateHTML() {
+
+            // Always read the latest heading text.
+            const currentHeading = escapeHTML(heading.textContent);
+
+            const currentSubheading = escapeHTML(subheading.textContent);
+
+            // Build the hero class list.
+            const heroClasses = [
+                "hero",
+                settings.darkAppearance ? "hero-dark" : "hero-light",
+                settings.centreText ? "hero-centre" : "",
+                settings.minimumHeight ? "hero-min-height" : ""
+            ].filter(Boolean).join(" ");
+
+            // Build H1 font classes.
+            const h1Classes = settings.h1Serif
+                ? "hero-h1-serif"
+                : "";
+
+            // Build H2 font classes.
+            const h2Classes = settings.h2Serif
+                ? "hero-h2-serif"
+                : "";
+
+            // Only include the H2 when requested.
+            let subheadingHTML = "";
+
+            if (settings.showSubheading) {
+
+                subheadingHTML = `
+                    <h2 class="${h2Classes}">${currentSubheading}</h2>
+                `;
+
+            }
+
+            // Get the shared hero CSS.
+            const heroStyles = heroStylesElement.textContent;
+
+            // Get the current letter spacing CSS.
+            const letterSpacingStyles = letterSpacingStylesElement.textContent;
+
+            // Get the custom color CSS rules.
+            const customColorStyles = customColorStylesElement.textContent;
+
+            // Create a complete HTML document.
+            const exportedHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <title>My Hero Section</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>
+
+    <!-- Shared hero styles -->
+    <style type="text/tailwindcss">
+${heroStyles}
+    </style>
+
+    <!-- Heading letter spacing styles -->
+    <style>
+${letterSpacingStyles}
+    </style>
+
+    <!-- Custom color overrides -->
+    <style>
+${customColorStyles}
+    </style>
+
+</head>
+<body>
+
+    <header class="${heroClasses}">
+        <div class="hero-content">
+
+            <h1 class="${h1Classes}">${currentHeading}</h1>
+            ${subheadingHTML}
+        </div>
+    </header>
+
+</body>
+</html>`;
+
+            return exportedHTML;
+
+        }
+
+
+        // -----------------------------------------
+        // 9. Update the manual copy textarea
+        // -----------------------------------------
+
+        function updateManualCopy() {
+
+            manualCopyTextarea.value = generateHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // 10. Handle heading editing
+        // -----------------------------------------
+
+        function handleHeadingInput() {
+
+            // Update the generated HTML whenever text changes.
+            updateManualCopy();
+
+        }
+
+
+        // -----------------------------------------
+        // 11. Keep pasted content as plain text
+        // -----------------------------------------
+
+        function handlePlainTextPaste(event) {
+
+            event.preventDefault();
+
+            // Get text only, ignoring copied formatting.
+            const plainText = event.clipboardData.getData("text/plain");
+
+            const selection = window.getSelection();
+
+            if (!selection.rangeCount) {
+                return;
+            }
+
+            const range = selection.getRangeAt(0);
+
+            // Ensure the cursor is inside the edited heading.
+            if (!event.currentTarget.contains(range.commonAncestorContainer)) {
+                return;
+            }
+
+            range.deleteContents();
+
+            const textNode = document.createTextNode(plainText);
+
+            range.insertNode(textNode);
+
+            // Place the cursor after the inserted text.
+            range.setStartAfter(textNode);
+
+            range.collapse(true);
+
+            selection.removeAllRanges();
+
+            selection.addRange(range);
+
+            // Update the generated HTML.
+            updateManualCopy();
+
+        }
+
+
+        // -----------------------------------------
+        // 12. Prevent additional lines and elements
+        // -----------------------------------------
+
+        function preventLineBreaks(event) {
+
+            if (
+                event.inputType === "insertParagraph" ||
+                event.inputType === "insertLineBreak"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // 13. Copy the generated HTML
+        // -----------------------------------------
+
+        async function copyHTML() {
+
+            // Generate the latest HTML document.
+            const generatedHTML = generateHTML();
+
+            try {
+
+                // Check whether the Clipboard API is available.
+                if (!navigator.clipboard || !navigator.clipboard.writeText) {
+
+                    throw new Error("Clipboard API unavailable");
+
+                }
+
+                // Attempt to copy the complete HTML document.
+                await navigator.clipboard.writeText(generatedHTML);
+
+                // Show success only after copying succeeds.
+                manualCopyPanel.hidden = true;
+
+                copyStatus.textContent =
+                    "HTML copied—paste it into VS Code.";
+
+            } catch (error) {
+
+                // Show the HTML for manual copying.
+                manualCopyTextarea.value = generatedHTML;
+
+                manualCopyPanel.hidden = false;
+
+                copyStatus.textContent =
+                    "Automatic copying failed. You can copy the HTML manually below.";
+
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // 14. Connect the event listeners
+        // -----------------------------------------
+
+        // Original checkbox controls.
+        darkCheckbox.addEventListener("change", () => {
+            if (darkCheckbox.checked) {
+                settings.bgColor = "slate-900";
+                settings.h1Color = "slate-50";
+                settings.h2Color = "slate-300";
+                settings.savedH2Color = "slate-300";
+            } else {
+                settings.bgColor = "slate-50";
+                settings.h1Color = "slate-900";
+                settings.h2Color = "slate-700";
+                settings.savedH2Color = "slate-700";
+            }
+            updateHero();
+        });
+
+        centreCheckbox.addEventListener("change", updateHero);
+
+        heightCheckbox.addEventListener("change", updateHero);
+
+        subheadingCheckbox.addEventListener("change", updateHero);
+
+
+        // H1 and H2 serif font controls.
+        h1SerifCheckbox.addEventListener("change", updateHero);
+
+        h2SerifCheckbox.addEventListener("change", updateHero);
+
+
+        // H1 and H2 letter spacing sliders.
+        // The input event updates the preview while dragging.
+        h1SpacingSlider.addEventListener("input", updateHero);
+
+        h2SpacingSlider.addEventListener("input", updateHero);
+
+
+        // Colour target buttons
+        targetBgBtn.addEventListener("click", () => {
+            settings.activeColorTarget = "bg";
+            updatePaletteSelectionState();
+        });
+
+        targetH1Btn.addEventListener("click", () => {
+            settings.activeColorTarget = "h1";
+            updatePaletteSelectionState();
+        });
+
+        targetH2Btn.addEventListener("click", () => {
+            if (!settings.showSubheading) return;
+            settings.activeColorTarget = "h2";
+            updatePaletteSelectionState();
+        });
+
+
+        // Update generated HTML when either heading changes.
+        heading.addEventListener("input", handleHeadingInput);
+
+        subheading.addEventListener("input", handleHeadingInput);
+
+
+        // Force plain-text pasting.
+        heading.addEventListener("paste", handlePlainTextPaste);
+
+        subheading.addEventListener("paste", handlePlainTextPaste);
+
+
+        // Prevent Enter from introducing additional elements.
+        heading.addEventListener("beforeinput", preventLineBreaks);
+
+        subheading.addEventListener("beforeinput", preventLineBreaks);
+
+
+        // Copy button.
+        copyButton.addEventListener("click", copyHTML);
+
+
+        // -----------------------------------------
+        // 15. Initialise the application
+        // -----------------------------------------
+
+        buildColorPalette();
+
+        // Apply the default settings when the page opens.
+        updateHero();
+
+    </script>
+
+</body>
+</html>

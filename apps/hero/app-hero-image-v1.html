@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <title>Hero Block Generator</title>
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Preload hero background image -->
+    <link rel="preload" as="image" href="outputs/assets/img/hero-image.jpg">
+
+    <!-- Shared hero styles: used by preview and exported HTML -->
+    <style type="text/tailwindcss" id="hero-styles">
+
+        /* Main hero container with background image */
+        .hero {
+            @apply relative flex items-center px-6 py-16 md:px-12 md:py-24 overflow-hidden bg-cover bg-center;
+            background-image: url('outputs/assets/img/hero-image.jpg');
+        }
+
+        /* Tinted overlay layer */
+        .hero-overlay {
+            @apply absolute inset-0 pointer-events-none;
+            background-color: var(--color-black, #000);
+            opacity: 0.4;
+        }
+
+        /* Hero content container */
+        .hero-content {
+            @apply relative z-10 w-full max-w-5xl min-w-0;
+        }
+
+        /* Centre alignment */
+        .hero-centre {
+            @apply text-center;
+        }
+
+        .hero-centre .hero-content {
+            @apply mx-auto;
+        }
+
+        /* Minimum height */
+        .hero-min-height {
+            @apply min-h-[480px] md:min-h-[85vh];
+        }
+
+        /* Main heading with text shadow */
+        .hero h1 {
+            @apply mb-6 max-w-4xl text-4xl font-bold font-sans leading-tight tracking-tight text-white sm:text-5xl md:text-6xl break-words;
+            text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            overflow-wrap: anywhere;
+        }
+
+        /* Subheading with text shadow */
+        .hero h2 {
+            @apply max-w-3xl text-lg font-normal font-sans leading-relaxed text-white sm:text-xl md:text-2xl break-words;
+            text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            overflow-wrap: anywhere;
+        }
+
+        /* H1 serif font */
+        .hero-h1-serif {
+            @apply font-serif;
+        }
+
+        /* H2 serif font */
+        .hero-h2-serif {
+            @apply font-serif;
+        }
+
+        /* Respect the hidden property */
+        .hero h2[hidden] {
+            display: none;
+        }
+
+    </style>
+
+    <!-- Dedicated letter spacing styles -->
+    <style id="letter-spacing-styles">
+
+        .hero h1 {
+            letter-spacing: -0.05em;
+        }
+
+        .hero h2 {
+            letter-spacing: -0.025em;
+        }
+
+    </style>
+
+    <!-- Custom color variables stylesheet -->
+    <style id="custom-color-styles">
+        /* Dynamic color overrides will be injected here */
+    </style>
+
+    <!-- Editor interface styles (not exported) -->
+    <style type="text/tailwindcss" id="editor-styles">
+
+        /* General application layout */
+        body {
+            @apply min-h-screen bg-white font-sans text-slate-800;
+        }
+
+        .app-shell {
+            @apply mx-auto max-w-7xl px-5 pt-8 pb-32 md:px-8;
+        }
+
+        /* Application heading */
+        .app-title {
+            @apply mb-2 text-2xl font-bold tracking-tight text-slate-900;
+        }
+
+        .app-description {
+            @apply mb-7 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* Main control panel */
+        .control-panel {
+            @apply mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .control-option {
+            @apply flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors;
+        }
+
+        .control-option:hover {
+            @apply bg-slate-50;
+        }
+
+        .control-option:has(input:checked) {
+            @apply border-slate-400 bg-slate-100 text-slate-900;
+        }
+
+        .control-option input, .control-option select {
+            @apply cursor-pointer accent-blue-600;
+        }
+
+        .control-option input[type="checkbox"] {
+            @apply size-4;
+        }
+
+        .control-option select {
+            @apply rounded border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-700 focus:outline-2 focus:outline-blue-600;
+        }
+
+        .control-option input:focus-visible, .control-option select:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        /* Text effects section */
+        .effects-panel {
+            @apply mb-6 grid grid-cols-1 gap-4 md:grid-cols-2;
+        }
+
+        .effect-group {
+            @apply rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .effect-title {
+            @apply mb-4 text-sm font-bold text-slate-900;
+        }
+
+        .effect-checkbox {
+            @apply mb-5 flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700;
+        }
+
+        .effect-checkbox input {
+            @apply size-4 cursor-pointer accent-blue-600;
+        }
+
+        .effect-checkbox input:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        /* Slider layout */
+        .slider-header {
+            @apply mb-2 flex items-center justify-between gap-2;
+        }
+
+        .slider-label {
+            @apply text-sm font-medium text-slate-700;
+        }
+
+        .slider-value {
+            @apply rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-semibold text-slate-800;
+        }
+
+        .letter-slider {
+            @apply w-full cursor-pointer accent-blue-600;
+        }
+
+        .letter-slider:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        .effect-controls:disabled {
+            @apply cursor-not-allowed opacity-40;
+        }
+
+        .effect-controls:disabled label {
+            @apply cursor-not-allowed;
+        }
+
+        /* Color palette section */
+        .color-panel {
+            @apply mb-6 rounded-xl border border-slate-200 bg-white p-4;
+        }
+
+        .color-targets {
+            @apply mb-4 flex flex-wrap items-center gap-2;
+        }
+
+        .color-target-btn {
+            @apply flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition-colors cursor-pointer;
+        }
+
+        .color-target-btn:hover {
+            @apply bg-slate-50;
+        }
+
+        .color-target-btn[aria-pressed="true"] {
+            @apply border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600;
+        }
+
+        .color-target-btn:focus-visible {
+            @apply outline-2 outline-offset-4 outline-blue-600;
+        }
+
+        .color-palette-scroll {
+            @apply overflow-x-auto pb-2;
+        }
+
+        .color-palette-grid {
+            @apply min-w-[700px] flex flex-col gap-2;
+        }
+
+        .color-row {
+            @apply flex items-center gap-1.5;
+        }
+
+        .color-family-label {
+            @apply w-24 shrink-0 text-xs font-semibold capitalize text-slate-600;
+        }
+
+        .color-shades {
+            @apply flex flex-1 gap-1.5;
+        }
+
+        .color-swatch {
+            @apply h-8 flex-1 rounded border border-black/10 transition-transform cursor-pointer focus:outline-2 focus:outline-offset-2 focus:outline-blue-600;
+        }
+
+        .color-swatch:hover {
+            @apply scale-105 shadow-sm;
+        }
+
+        .color-swatch[aria-selected="true"] {
+            @apply ring-2 ring-blue-600 ring-offset-2 scale-105 z-10;
+        }
+
+        /* Preview section */
+        .preview-instruction {
+            @apply mb-3 text-sm text-slate-500;
+        }
+
+        .preview-label {
+            @apply mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400;
+        }
+
+        /* Editable heading focus */
+        .hero [contenteditable="true"]:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 6px;
+            border-radius: 3px;
+        }
+
+        /* Copy button */
+        .copy-button {
+            @apply fixed right-5 bottom-5 z-50 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600;
+        }
+
+        /* Manual copy fallback */
+        .manual-copy-panel {
+            @apply mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4;
+        }
+
+        .manual-copy-title {
+            @apply mb-2 text-sm font-semibold text-slate-800;
+        }
+
+        .manual-copy-textarea {
+            @apply w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-800 focus:outline-2 focus:outline-blue-600;
+        }
+
+        .status-message {
+            @apply mt-3 text-sm text-slate-600;
+        }
+
+        .manual-copy-panel[hidden] {
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="app-shell">
+
+        <!-- Application introduction -->
+        <section aria-labelledby="app-title">
+
+            <h1 id="app-title" class="app-title">
+                Hero Block Generator
+            </h1>
+
+            <p class="app-description">
+                Create and customise an image-backed hero section with tinted overlays.
+                Edit headings directly in the preview and copy your HTML.
+            </p>
+
+        </section>
+
+
+        <!-- Main hero settings -->
+        <section aria-label="Hero settings">
+
+            <div class="control-panel">
+
+                <label class="control-option" for="centre-text">
+                    <input
+                        type="checkbox"
+                        id="centre-text"
+                    >
+                    Centre text
+                </label>
+
+                <label class="control-option" for="minimum-height">
+                    <input
+                        type="checkbox"
+                        id="minimum-height"
+                        checked
+                    >
+                    Minimum height
+                </label>
+
+                <label class="control-option" for="show-subheading">
+                    <input
+                        type="checkbox"
+                        id="show-subheading"
+                        checked
+                    >
+                    Show subheading
+                </label>
+
+                <label class="control-option" for="gradient-overlay">
+                    <input
+                        type="checkbox"
+                        id="gradient-overlay"
+                    >
+                    Gradient overlay
+                </label>
+
+                <div id="gradient-direction-wrapper" class="control-option" style="display: none;">
+                    <label for="gradient-direction" class="text-xs font-semibold text-slate-600 mr-1">Direction:</label>
+                    <select id="gradient-direction">
+                        <option value="to right" selected>Left to right</option>
+                        <option value="to left">Right to left</option>
+                        <option value="to bottom">Top to bottom</option>
+                        <option value="to top">Bottom to top</option>
+                    </select>
+                </div>
+
+                <div class="control-option flex-col items-start !cursor-default">
+                    <div class="slider-header w-full mb-1">
+                        <label class="slider-label" for="overlay-opacity">Overlay opacity</label>
+                        <output id="overlay-opacity-value" class="slider-value">0.40</output>
+                    </div>
+                    <input
+                        type="range"
+                        id="overlay-opacity"
+                        class="letter-slider"
+                        min="0.1"
+                        max="0.9"
+                        step="0.05"
+                        value="0.4"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Colour Palette Section -->
+        <section aria-label="Hero colour palette">
+            <div class="color-panel">
+                <h2 class="effect-title">Overlay & Heading Colours</h2>
+
+                <div class="color-targets" role="group" aria-label="Colour target selection">
+                    <button type="button" id="target-overlay" class="color-target-btn" aria-pressed="true">
+                        Overlay colour: <span id="target-overlay-val">black</span>
+                    </button>
+                    <button type="button" id="target-start" class="color-target-btn" aria-pressed="false" style="display: none;">
+                        Start colour: <span id="target-start-val">black</span>
+                    </button>
+                    <button type="button" id="target-end" class="color-target-btn" aria-pressed="false" style="display: none;">
+                        End colour: <span id="target-end-val">blue-500</span>
+                    </button>
+                    <button type="button" id="target-h1" class="color-target-btn" aria-pressed="false">
+                        H1: <span id="target-h1-val">white</span>
+                    </button>
+                    <button type="button" id="target-h2" class="color-target-btn" aria-pressed="false">
+                        H2: <span id="target-h2-val">white</span>
+                    </button>
+                </div>
+
+                <div class="color-palette-scroll">
+                    <div id="color-palette-grid" class="color-palette-grid" role="grid" aria-label="Tailwind colour palette">
+                        <!-- Dynamically populated color swatches -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- H1 and H2 text effects -->
+        <section aria-label="Heading text effects">
+
+            <div class="effects-panel">
+
+                <!-- H1 effects -->
+                <div class="effect-group">
+
+                    <h2 class="effect-title">
+                        H1 text effects
+                    </h2>
+
+                    <div class="effect-controls">
+
+                        <label
+                            class="effect-checkbox"
+                            for="h1-serif"
+                        >
+                            <input
+                                type="checkbox"
+                                id="h1-serif"
+                            >
+                            Serif font
+                        </label>
+
+                        <div class="slider-header">
+
+                            <label
+                                class="slider-label"
+                                for="h1-letter-spacing"
+                            >
+                                Letter spacing
+                            </label>
+
+                            <output
+                                id="h1-spacing-value"
+                                class="slider-value"
+                                for="h1-letter-spacing"
+                            >-0.050em</output>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="h1-letter-spacing"
+                            class="letter-slider"
+                            min="-0.05"
+                            max="0.10"
+                            step="0.005"
+                            value="-0.05"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- H2 effects -->
+                <div class="effect-group">
+
+                    <h2 class="effect-title">
+                        H2 text effects
+                    </h2>
+
+                    <div
+                        id="h2-effect-controls"
+                        class="effect-controls"
+                    >
+
+                        <label
+                            class="effect-checkbox"
+                            for="h2-serif"
+                        >
+                            <input
+                                type="checkbox"
+                                id="h2-serif"
+                            >
+                            Serif font
+                        </label>
+
+                        <div class="slider-header">
+
+                            <label
+                                class="slider-label"
+                                for="h2-letter-spacing"
+                            >
+                                Letter spacing
+                            </label>
+
+                            <output
+                                id="h2-spacing-value"
+                                class="slider-value"
+                                for="h2-letter-spacing"
+                            >-0.025em</output>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="h2-letter-spacing"
+                            class="letter-slider"
+                            min="-0.05"
+                            max="0.10"
+                            step="0.005"
+                            value="-0.025"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Hero preview -->
+        <section aria-label="Hero preview">
+
+            <p class="preview-label">
+                Live preview
+            </p>
+
+            <p class="preview-instruction">
+                Click a heading to edit the text.
+            </p>
+
+            <header
+                id="hero"
+                class="hero hero-min-height"
+            >
+                <div id="hero-overlay" class="hero-overlay" aria-hidden="true"></div>
+
+                <div class="hero-content">
+
+                    <h1
+                        id="hero-heading"
+                        contenteditable="true"
+                        aria-label="Main hero heading. Click to edit."
+                        spellcheck="false"
+                    >Lorem ipsum dolor sit amet</h1>
+
+                    <h2
+                        id="hero-subheading"
+                        contenteditable="true"
+                        aria-label="Hero subheading. Click to edit."
+                        spellcheck="false"
+                    >Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+
+                </div>
+
+            </header>
+
+        </section>
+
+
+        <!-- Manual copy fallback -->
+        <section
+            id="manual-copy-panel"
+            class="manual-copy-panel"
+            aria-labelledby="manual-copy-title"
+            hidden
+        >
+
+            <h2 id="manual-copy-title" class="manual-copy-title">
+                Copy your HTML manually
+            </h2>
+
+            <p class="app-description">
+                Automatic copying is unavailable. Select and copy the HTML below.
+            </p>
+
+            <textarea
+                id="manual-copy-textarea"
+                class="manual-copy-textarea"
+                rows="12"
+                readonly
+                aria-label="Generated HTML for manual copying"
+            ></textarea>
+
+        </section>
+
+
+        <!-- Accessible status message -->
+        <p
+            id="copy-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </main>
+
+
+    <!-- Fixed copy button -->
+    <button
+        type="button"
+        id="copy-html-button"
+        class="copy-button"
+    >
+        Copy HTML
+    </button>
+
+
+    <script>
+
+        // -----------------------------------------
+        // 1. Get the HTML elements
+        // -----------------------------------------
+
+        const hero = document.getElementById("hero");
+        const heroOverlay = document.getElementById("hero-overlay");
+
+        const heading = document.getElementById("hero-heading");
+        const subheading = document.getElementById("hero-subheading");
+
+        const centreCheckbox = document.getElementById("centre-text");
+        const heightCheckbox = document.getElementById("minimum-height");
+        const subheadingCheckbox = document.getElementById("show-subheading");
+
+        const gradientOverlayCheckbox = document.getElementById("gradient-overlay");
+        const gradientDirectionSelect = document.getElementById("gradient-direction");
+        const gradientDirectionWrapper = document.getElementById("gradient-direction-wrapper");
+
+        const opacitySlider = document.getElementById("overlay-opacity");
+        const opacityValueOutput = document.getElementById("overlay-opacity-value");
+
+        const h1SerifCheckbox = document.getElementById("h1-serif");
+        const h2SerifCheckbox = document.getElementById("h2-serif");
+
+        const h1SpacingSlider = document.getElementById("h1-letter-spacing");
+        const h2SpacingSlider = document.getElementById("h2-letter-spacing");
+
+        const h1SpacingValue = document.getElementById("h1-spacing-value");
+        const h2SpacingValue = document.getElementById("h2-spacing-value");
+
+        const h2EffectControls = document.getElementById("h2-effect-controls");
+
+        const copyButton = document.getElementById("copy-html-button");
+        const copyStatus = document.getElementById("copy-status");
+
+        const manualCopyPanel = document.getElementById("manual-copy-panel");
+        const manualCopyTextarea = document.getElementById("manual-copy-textarea");
+
+        const heroStylesElement = document.getElementById("hero-styles");
+        const letterSpacingStylesElement = document.getElementById("letter-spacing-styles");
+        const customColorStylesElement = document.getElementById("custom-color-styles");
+
+        const targetOverlayBtn = document.getElementById("target-overlay");
+        const targetStartBtn = document.getElementById("target-start");
+        const targetEndBtn = document.getElementById("target-end");
+        const targetH1Btn = document.getElementById("target-h1");
+        const targetH2Btn = document.getElementById("target-h2");
+
+        const targetOverlayVal = document.getElementById("target-overlay-val");
+        const targetStartVal = document.getElementById("target-start-val");
+        const targetEndVal = document.getElementById("target-end-val");
+        const targetH1Val = document.getElementById("target-h1-val");
+        const targetH2Val = document.getElementById("target-h2-val");
+
+        const colorPaletteGrid = document.getElementById("color-palette-grid");
+
+        const exportedImagePath = "assets/img/hero-image.jpg";
+
+
+        // -----------------------------------------
+        // 2. Store all settings
+        // -----------------------------------------
+
+        const settings = {
+            centreText: centreCheckbox.checked,
+            minimumHeight: heightCheckbox.checked,
+            showSubheading: subheadingCheckbox.checked,
+
+            gradientOverlay: gradientOverlayCheckbox.checked,
+            gradientDirection: gradientDirectionSelect.value,
+            overlayOpacity: Number(opacitySlider.value),
+
+            overlayColor: "black",
+            startColor: "black",
+            endColor: "blue-500",
+            hasInitializedGradient: false,
+
+            h1Serif: h1SerifCheckbox.checked,
+            h1LetterSpacing: Number(h1SpacingSlider.value),
+
+            h2Serif: h2SerifCheckbox.checked,
+            h2LetterSpacing: Number(h2SpacingSlider.value),
+
+            activeColorTarget: "overlay", // 'overlay', 'start', 'end', 'h1', or 'h2'
+            h1Color: "white",
+            h2Color: "white",
+            savedH2Color: "white"
+        };
+
+
+        // -----------------------------------------
+        // Tailwind Palette Data
+        // -----------------------------------------
+
+        const tailwindFamilies = [
+            "slate", "gray", "zinc", "neutral", "stone",
+            "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal", "cyan", "sky",
+            "blue", "indigo", "violet", "purple", "fuchsia",
+            "pink", "rose"
+        ];
+
+        const tailwindShades = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+
+        // -----------------------------------------
+        // 3. Escape text for safe HTML output
+        // -----------------------------------------
+
+        function escapeHTML(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+
+        // -----------------------------------------
+        // 4. Read current settings
+        // -----------------------------------------
+
+        function readSettings() {
+            settings.centreText = centreCheckbox.checked;
+            settings.minimumHeight = heightCheckbox.checked;
+            settings.showSubheading = subheadingCheckbox.checked;
+
+            settings.gradientOverlay = gradientOverlayCheckbox.checked;
+            settings.gradientDirection = gradientDirectionSelect.value;
+            settings.overlayOpacity = Number(opacitySlider.value);
+
+            settings.h1Serif = h1SerifCheckbox.checked;
+            settings.h2Serif = h2SerifCheckbox.checked;
+
+            settings.h1LetterSpacing = Number(h1SpacingSlider.value);
+            settings.h2LetterSpacing = Number(h2SpacingSlider.value);
+        }
+
+
+        // -----------------------------------------
+        // 5. Update letter spacing display & CSS
+        // -----------------------------------------
+
+        function updateSpacingDisplay() {
+            h1SpacingValue.textContent = settings.h1LetterSpacing.toFixed(3) + "em";
+            h2SpacingValue.textContent = settings.h2LetterSpacing.toFixed(3) + "em";
+            opacityValueOutput.textContent = settings.overlayOpacity.toFixed(2);
+        }
+
+        function updateLetterSpacing() {
+            const letterSpacingCSS = `
+                .hero h1 {
+                    letter-spacing: ${settings.h1LetterSpacing}em;
+                }
+                .hero h2 {
+                    letter-spacing: ${settings.h2LetterSpacing}em;
+                }
+            `;
+            letterSpacingStylesElement.textContent = letterSpacingCSS;
+            updateSpacingDisplay();
+        }
+
+
+        // -----------------------------------------
+        // Build Color Palette UI & Logic
+        // -----------------------------------------
+
+        function buildColorPalette() {
+            colorPaletteGrid.innerHTML = "";
+
+            function createColorRow(label, shadesArray) {
+                const row = document.createElement("div");
+                row.className = "color-row";
+
+                const famLabel = document.createElement("div");
+                famLabel.className = "color-family-label";
+                famLabel.textContent = label;
+                row.appendChild(famLabel);
+
+                const shadesContainer = document.createElement("div");
+                shadesContainer.className = "color-shades";
+
+                shadesArray.forEach(shade => {
+                    const colorName = label === "black/white" ? shade : `${label}-${shade}`;
+                    const swatch = document.createElement("button");
+                    swatch.type = "button";
+                    swatch.className = "color-swatch bg-" + colorName;
+                    swatch.setAttribute("aria-label", colorName);
+                    swatch.setAttribute("data-color", colorName);
+                    swatch.setAttribute("role", "gridcell");
+
+                    swatch.addEventListener("click", () => {
+                        applyColorToActiveTarget(colorName);
+                    });
+
+                    shadesContainer.appendChild(swatch);
+                });
+
+                row.appendChild(shadesContainer);
+                colorPaletteGrid.appendChild(row);
+            }
+
+            tailwindFamilies.forEach(family => {
+                createColorRow(family, tailwindShades);
+            });
+
+            createColorRow("black/white", ["black", "white"]);
+        }
+
+        function updatePaletteSelectionState() {
+            targetOverlayBtn.style.display = settings.gradientOverlay ? "none" : "inline-flex";
+            targetStartBtn.style.display = settings.gradientOverlay ? "inline-flex" : "none";
+            targetEndBtn.style.display = settings.gradientOverlay ? "inline-flex" : "none";
+            gradientDirectionWrapper.style.display = settings.gradientOverlay ? "flex" : "none";
+
+            targetOverlayBtn.setAttribute("aria-pressed", settings.activeColorTarget === "overlay" ? "true" : "false");
+            targetStartBtn.setAttribute("aria-pressed", settings.activeColorTarget === "start" ? "true" : "false");
+            targetEndBtn.setAttribute("aria-pressed", settings.activeColorTarget === "end" ? "true" : "false");
+            targetH1Btn.setAttribute("aria-pressed", settings.activeColorTarget === "h1" ? "true" : "false");
+            targetH2Btn.setAttribute("aria-pressed", settings.activeColorTarget === "h2" ? "true" : "false");
+
+            targetOverlayVal.textContent = settings.overlayColor;
+            targetStartVal.textContent = settings.startColor;
+            targetEndVal.textContent = settings.endColor;
+            targetH1Val.textContent = settings.h1Color;
+            targetH2Val.textContent = settings.h2Color;
+
+            if (!settings.showSubheading) {
+                targetH2Btn.disabled = true;
+                targetH2Btn.classList.add("opacity-40", "cursor-not-allowed");
+            } else {
+                targetH2Btn.disabled = false;
+                targetH2Btn.classList.remove("opacity-40", "cursor-not-allowed");
+            }
+
+            const swatches = colorPaletteGrid.querySelectorAll(".color-swatch");
+            swatches.forEach(swatch => {
+                const colorName = swatch.getAttribute("data-color");
+                let activeCol = settings.overlayColor;
+                if (settings.activeColorTarget === "start") activeCol = settings.startColor;
+                if (settings.activeColorTarget === "end") activeCol = settings.endColor;
+                if (settings.activeColorTarget === "h1") activeCol = settings.h1Color;
+                if (settings.activeColorTarget === "h2") activeCol = settings.h2Color;
+
+                if (colorName === activeCol) {
+                    swatch.setAttribute("aria-selected", "true");
+                } else {
+                    swatch.setAttribute("aria-selected", "false");
+                }
+            });
+        }
+
+        function applyColorToActiveTarget(colorName) {
+            if (settings.activeColorTarget === "overlay") {
+                settings.overlayColor = colorName;
+            } else if (settings.activeColorTarget === "start") {
+                settings.startColor = colorName;
+            } else if (settings.activeColorTarget === "end") {
+                settings.endColor = colorName;
+            } else if (settings.activeColorTarget === "h1") {
+                settings.h1Color = colorName;
+            } else if (settings.activeColorTarget === "h2") {
+                settings.h2Color = colorName;
+                settings.savedH2Color = colorName;
+            }
+            updateCustomColorsCSS();
+            updatePaletteSelectionState();
+            updateManualCopy();
+        }
+
+        function updateCustomColorsCSS() {
+            let overlayBgCSS = "";
+            if (settings.gradientOverlay) {
+                overlayBgCSS = `
+                .hero-overlay {
+                    background-image: linear-gradient(${settings.gradientDirection}, var(--color-${settings.startColor}, var(--color-black)), var(--color-${settings.endColor}, var(--color-blue-500)));
+                    opacity: ${settings.overlayOpacity};
+                }`;
+            } else {
+                overlayBgCSS = `
+                .hero-overlay {
+                    background-color: var(--color-${settings.overlayColor}, var(--color-black));
+                    background-image: none;
+                    opacity: ${settings.overlayOpacity};
+                }`;
+            }
+
+            const css = `
+                ${overlayBgCSS}
+                .hero h1 {
+                    color: var(--color-${settings.h1Color}, var(--color-white));
+                }
+                .hero h2 {
+                    color: var(--color-${settings.h2Color}, var(--color-white));
+                }
+            `;
+            customColorStylesElement.textContent = css;
+        }
+
+
+        // -----------------------------------------
+        // 7. Update the hero preview
+        // -----------------------------------------
+
+        function updateHero() {
+            readSettings();
+
+            if (settings.gradientOverlay) {
+                if (!settings.hasInitializedGradient) {
+                    settings.startColor = settings.overlayColor;
+                    settings.endColor = "blue-500";
+                    settings.hasInitializedGradient = true;
+                }
+                if (settings.activeColorTarget === "overlay") {
+                    settings.activeColorTarget = "start";
+                }
+            } else {
+                if (settings.activeColorTarget === "start" || settings.activeColorTarget === "end") {
+                    settings.activeColorTarget = "overlay";
+                }
+            }
+
+            if (!settings.showSubheading && settings.activeColorTarget === "h2") {
+                settings.activeColorTarget = settings.gradientOverlay ? "start" : "overlay";
+            }
+
+            hero.classList.toggle("hero-centre", settings.centreText);
+            hero.classList.toggle("hero-min-height", settings.minimumHeight);
+
+            heading.classList.toggle("hero-h1-serif", settings.h1Serif);
+            subheading.classList.toggle("hero-h2-serif", settings.h2Serif);
+
+            if (settings.showSubheading) {
+                subheading.removeAttribute("hidden");
+                subheading.setAttribute("contenteditable", "true");
+                h2EffectControls.removeAttribute("disabled");
+                settings.h2Color = settings.savedH2Color;
+            } else {
+                subheading.setAttribute("hidden", "");
+                subheading.removeAttribute("contenteditable");
+                h2EffectControls.setAttribute("disabled", "");
+            }
+
+            updateCustomColorsCSS();
+            updatePaletteSelectionState();
+            updateLetterSpacing();
+            updateManualCopy();
+        }
+
+
+        // -----------------------------------------
+        // 8. Generate full clean HTML export
+        // -----------------------------------------
+
+        function generateExportHTML() {
+            const heroClasses = ["hero"];
+            if (settings.centreText) heroClasses.push("hero-centre");
+            if (settings.minimumHeight) heroClasses.push("hero-min-height");
+
+            const h1Classes = [];
+            if (settings.h1Serif) h1Classes.push("hero-h1-serif");
+
+            const h2Classes = [];
+            if (settings.h2Serif) h2Classes.push("hero-h2-serif");
+
+            const h1ClassAttr = h1Classes.length ? ` class="${h1Classes.join(" ")}"` : "";
+            const h2ClassAttr = h2Classes.length ? ` class="${h2Classes.join(" ")}"` : "";
+
+            const h1Text = escapeHTML(heading.textContent.trim());
+            const h2Text = escapeHTML(subheading.textContent.trim());
+
+            let subheadingHTML = "";
+            if (settings.showSubheading) {
+                subheadingHTML = `\n        <h2${h2ClassAttr}>${h2Text}</h2>`;
+            }
+
+            let overlayBgCSS = "";
+            if (settings.gradientOverlay) {
+                overlayBgCSS = `
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: linear-gradient(${settings.gradientDirection}, var(--color-${settings.startColor}, var(--color-black)), var(--color-${settings.endColor}, var(--color-blue-500)));
+            opacity: ${settings.overlayOpacity};
+        }`;
+            } else {
+                overlayBgCSS = `
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-color: var(--color-${settings.overlayColor}, var(--color-black));
+            opacity: ${settings.overlayOpacity};
+        }`;
+            }
+
+            const exportHeroStyles = `
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-image: url('${exportedImagePath}');
+        }
+        @media (min-width: 768px) {
+            .hero {
+                padding-left: 3rem;
+                padding-right: 3rem;
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+        }
+${overlayBgCSS}
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 64rem;
+            min-width: 0;
+        }
+        .hero-centre {
+            text-align: center;
+        }
+        .hero-centre .hero-content {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-min-height {
+            min-height: 480px;
+        }
+        @media (min-width: 768px) {
+            .hero-min-height {
+                min-height: 85vh;
+            }
+        }
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            max-width: 56rem;
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            line-height: 1.25;
+            letter-spacing: -0.05em;
+            color: var(--color-${settings.h1Color}, var(--color-white));
+            text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            overflow-wrap: anywhere;
+        }
+        @media (min-width: 640px) {
+            .hero h1 { font-size: 3rem; line-height: 1; }
+        }
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 3.75rem; line-height: 1; }
+        }
+        .hero h2 {
+            max-width: 48rem;
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+            font-weight: 400;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            line-height: 1.625;
+            letter-spacing: -0.025em;
+            color: var(--color-${settings.h2Color}, var(--color-white));
+            text-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            overflow-wrap: anywhere;
+        }
+        @media (min-width: 640px) {
+            .hero h2 { font-size: 1.25rem; line-height: 1.75rem; }
+        }
+        @media (min-width: 768px) {
+            .hero h2 { font-size: 1.5rem; line-height: 2rem; }
+        }
+        .hero-h1-serif { font-family: ui-serif, Georgia, serif; }
+        .hero-h2-serif { font-family: ui-serif, Georgia, serif; }
+        .hero h2[hidden] { display: none; }
+`;
+
+            const letterSpacingCSS = `
+        .hero h1 { letter-spacing: ${settings.h1LetterSpacing}em; }
+        .hero h2 { letter-spacing: ${settings.h2LetterSpacing}em; }
+`;
+
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+    <title>Hero Block</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>
+    <link rel="preload" as="image" href="${exportedImagePath}">
+    <style>
+${exportHeroStyles}
+${letterSpacingCSS}
+    </style>
+</head>
+<body>
+
+    <header class="${heroClasses.join(" ")}">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1${h1ClassAttr}>${h1Text}</h1>${subheadingHTML}
+        </div>
+    </header>
+
+</body>
+</html>`;
+        }
+
+
+        // -----------------------------------------
+        // 9. Update the manual copy fallback textarea
+        // -----------------------------------------
+
+        function updateManualCopy() {
+            manualCopyTextarea.value = generateExportHTML();
+        }
+
+
+        // -----------------------------------------
+        // 10. Copy HTML to clipboard
+        // -----------------------------------------
+
+        async function copyHTML() {
+            const html = generateExportHTML();
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(html);
+                    copyStatus.textContent = "HTML copied to clipboard!";
+                    manualCopyPanel.hidden = true;
+                } else {
+                    throw new Error("Clipboard API unavailable");
+                }
+            } catch (err) {
+                manualCopyPanel.hidden = false;
+                manualCopyTextarea.value = html;
+                manualCopyTextarea.focus();
+                manualCopyTextarea.select();
+                copyStatus.textContent = "Automatic copying failed. Please copy manually from the box below.";
+            }
+
+            setTimeout(() => {
+                copyStatus.textContent = "";
+            }, 5000);
+        }
+
+
+        // -----------------------------------------
+        // 11. Event listeners
+        // -----------------------------------------
+
+        centreCheckbox.addEventListener("change", updateHero);
+        heightCheckbox.addEventListener("change", updateHero);
+        subheadingCheckbox.addEventListener("change", updateHero);
+
+        gradientOverlayCheckbox.addEventListener("change", updateHero);
+        gradientDirectionSelect.addEventListener("change", updateHero);
+        opacitySlider.addEventListener("input", updateHero);
+
+        h1SerifCheckbox.addEventListener("change", updateHero);
+        h2SerifCheckbox.addEventListener("change", updateHero);
+
+        h1SpacingSlider.addEventListener("input", updateHero);
+        h2SpacingSlider.addEventListener("input", updateHero);
+
+        heading.addEventListener("input", updateManualCopy);
+        subheading.addEventListener("input", updateManualCopy);
+
+        targetOverlayBtn.addEventListener("click", () => {
+            settings.activeColorTarget = "overlay";
+            updatePaletteSelectionState();
+        });
+
+        targetStartBtn.addEventListener("click", () => {
+            settings.activeColorTarget = "start";
+            updatePaletteSelectionState();
+        });
+
+        targetEndBtn.addEventListener("click", () => {
+            settings.activeColorTarget = "end";
+            updatePaletteSelectionState();
+        });
+
+        targetH1Btn.addEventListener("click", () => {
+            settings.activeColorTarget = "h1";
+            updatePaletteSelectionState();
+        });
+
+        targetH2Btn.addEventListener("click", () => {
+            if (!settings.showSubheading) return;
+            settings.activeColorTarget = "h2";
+            updatePaletteSelectionState();
+        });
+
+        copyButton.addEventListener("click", copyHTML);
+
+
+        // -----------------------------------------
+        // 12. Initialise UI
+        // -----------------------------------------
+
+        buildColorPalette();
+        updateHero();
+
+    </script>
+
+</body>
+</html>

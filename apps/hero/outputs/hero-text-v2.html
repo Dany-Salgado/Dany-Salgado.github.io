@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <title>My Hero Section</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Shared hero styles -->
+    <style type="text/tailwindcss">
+
+
+        /* Main hero container */
+        .hero {
+            @apply flex items-center px-6 py-16 md:px-12 md:py-24;
+        }
+
+        /* Hero content container */
+        .hero-content {
+            @apply w-full max-w-5xl min-w-0;
+        }
+
+        /* Light appearance */
+        .hero-light {
+            @apply bg-slate-50;
+        }
+
+        /* Dark appearance */
+        .hero-dark {
+            @apply bg-slate-900;
+        }
+
+        /* Centre alignment */
+        .hero-centre {
+            @apply text-center;
+        }
+
+        .hero-centre .hero-content {
+            @apply mx-auto;
+        }
+
+        /* Minimum height */
+        .hero-min-height {
+            @apply min-h-[480px] md:min-h-[85vh];
+        }
+
+        /* Main heading */
+        .hero h1 {
+            @apply mb-6 max-w-4xl text-4xl font-bold font-sans leading-tight tracking-tight text-slate-900 sm:text-5xl md:text-6xl break-words;
+            overflow-wrap: anywhere;
+        }
+
+        /* Subheading */
+        .hero h2 {
+            @apply max-w-3xl text-lg font-normal font-sans leading-relaxed text-slate-700 sm:text-xl md:text-2xl break-words;
+            overflow-wrap: anywhere;
+        }
+
+        /* H1 serif font */
+        .hero-h1-serif {
+            @apply font-serif;
+        }
+
+        /* H2 serif font */
+        .hero-h2-serif {
+            @apply font-serif;
+        }
+
+        /* Dark heading colours */
+        .hero-dark h1 {
+            @apply text-slate-50;
+        }
+
+        .hero-dark h2 {
+            @apply text-slate-300;
+        }
+
+        /* Respect the hidden property */
+        .hero h2[hidden] {
+            display: none;
+        }
+
+    
+    </style>
+
+    <!-- Heading letter spacing styles -->
+    <style>
+
+
+                .hero h1 {
+                    letter-spacing: 0em;
+                }
+
+                .hero h2 {
+                    letter-spacing: 0.02em;
+                }
+
+            
+    </style>
+
+</head>
+<body>
+
+    <header class="hero hero-dark hero-centre hero-min-height">
+        <div class="hero-content">
+
+            <h1 class="">Lorem ipsum dolor sit amet</h1>
+            
+                    <h2 class="">Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+                
+        </div>
+    </header>
+
+</body>
+</html>
