@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+    <!-- Danilo Salgado 80696 -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mary Smith 12345 | Portfolio of Projects</title>
+    <title>Danilo Salgado 80696 | Portfolio of Projects</title>
 	<meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
     
     <!-- Link to Tailwind CSS CDN -->
@@ -133,7 +134,7 @@
     }
 
     /* Intro: centred above the columns, with a maximum width from md up.
-       text-lg sets the size of 1ch for the max widths
+    text-lg sets the size of 1ch for the max widths
        (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
     .three-col-intro {
         @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
@@ -162,7 +163,7 @@
     }
 
     /* "Intro alignment: Left": add three-col-intro-left to the section.
-       The intro lines up with the left edge of the cards, and its
+    The intro lines up with the left edge of the cards, and its
        text stays a readable width. */
     .three-col-intro-left .three-col-intro {
         @apply max-w-[460px] text-left lg:max-w-[1356px];
@@ -217,7 +218,7 @@
     }
 
     /* Card borders: add three-col-bordered to the section. The card gets
-       padding, so the image sits inside the border. Thickness, corners,
+    padding, so the image sits inside the border. Thickness, corners,
        shadow and colours are classes on each card in the HTML. */
     .three-col-bordered .three-col-card {
         @apply p-4;
@@ -469,19 +470,19 @@
 <body>
 
 <!-- Navbar: replaces the empty <nav> in the starter page.
-     Copy JS too: the script opens and closes the menu on phones. -->
+    Copy JS too: the script opens and closes the menu on phones. -->
 <!-- aria-current="page" marks the link to the page you are on.
-     On each page, move it to that page's link. -->
+    On each page, move it to that page's link. -->
 <nav class="site-nav bg-slate-900" aria-label="Main">
     <div class="site-nav-bar">
-        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Mary Smith"></a>
+        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Danilo Salgado"></a>
         <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
             <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
         <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
             <li><a href="../index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">HOME</a></li>
-            <li><a aria-current='page' class='site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-portfolio/'>PORTFOLIO</a></li>
+            <li><a aria-current="page" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300" href="/dorset/projects-ui/project-home-checklist/resources/w-dark-portfolio/">PORTFOLIO</a></li>
             <li><a href="../store/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">STORE</a></li>
             <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500">CONTACT</a></li>
         </ul>
@@ -600,16 +601,15 @@
 <footer class="site-footer">
     <div class="site-footer-main bg-sky-950">
         <div class="site-footer-inner">
-            <p class="site-footer-name text-white font-bold">Mary Smith</p>
+            <p class="site-footer-name text-white font-bold">Danilo Salgado</p>
             <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
             <nav class="site-footer-nav" aria-label="Footer">
                 <ul class="site-footer-links">
                     <li><a href="../index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
-                    <li><a class='site-footer-link text-sky-300 hover:text-sky-100' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-portfolio/'>Portfolio</a></li>
+                    <li><a class="site-footer-link text-sky-300 hover:text-sky-100" href="index.html">Portfolio</a></li>
                     <li><a href="../store/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
                     <li><a href="../contact/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Contact</a></li>
-
-                    <li><a class='site-footer-link text-sky-300 hover:text-sky-100' href='/dorset/projects-ui/project-home-checklist/resources/privacy'>Legal &amp; Privacy</a></li>
+                    <li><a class="site-footer-link text-sky-300 hover:text-sky-100" href="privacy.html">Legal &amp; Privacy</a></li>
                 </ul>
             </nav>
             <ul class="site-footer-social" aria-label="Social media">
